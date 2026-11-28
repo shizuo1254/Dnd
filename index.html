@@ -1,0 +1,331 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Códice de las Cenizas — Compendio Grimdark D&D 5e</title>
+    
+    <!-- Tailwind CSS para diseño adaptable y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tipografías Grimdark y Lectura Clásica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Crimson Pro', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0b0a0c',
+                        charcoal: '#141216',
+                        ash: '#1e1b22',
+                        blood: '#8a1c1c',
+                        crimson: '#b92b2b',
+                        gold: '#c5a059',
+                        parchment: '#d8ccb8',
+                        parchmentDark: '#231e1b'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Texturas sutiles, viñeta y barras de desplazamiento estilo Grimdark */
+        body {
+            background-color: #0b0a0c;
+            color: #d4cfc7;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(138, 28, 28, 0.14) 0%, transparent 60%),
+                radial-gradient(circle at 50% 100%, rgba(15, 12, 18, 0.9) 0%, #0b0a0c 100%);
+            min-height: 100vh;
+        }
+
+        /* Borde ornamental sutil */
+        .grim-border {
+            border: 1px solid rgba(197, 160, 89, 0.22);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .grim-border-blood {
+            border: 1px solid rgba(185, 43, 43, 0.35);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Separador afilado estilo bloque de estadísticas D&D 5e */
+        .stat-taper {
+            height: 3px;
+            background: linear-gradient(90deg, #9e2222 0%, #c5a059 50%, transparent 100%);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0a0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e2933;
+            border-radius: 4px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8a1c1c;
+        }
+
+        /* Animación suave al cambiar pestañas */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-blood selection:text-white flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- ENCABEZADO DE LA CAMPAÑA                                              -->
+    <!-- ===================================================================== -->
+    <header class="border-b border-gold/20 bg-charcoal/90 backdrop-blur-md sticky top-0 z-30 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <!-- Título del Mundo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-br from-blood to-obsidian border border-gold/40 flex items-center justify-center shadow-lg shrink-0">
+                        <!-- Icono SVG Cráneo / Relicario -->
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3c-4.4 0-8 3.2-8 7.2 0 2.5 1.3 4.7 3.3 6v2.3c0 .8.7 1.5 1.5 1.5h6.4c.8 0 1.5-.7 1.5-1.5v-2.3c2-1.3 3.3-3.5 3.3-6C20 6.2 16.4 3 12 3z"/>
+                            <circle cx="9" cy="10.5" r="1.5" fill="currentColor"/>
+                            <circle cx="15" cy="10.5" r="1.5" fill="currentColor"/>
+                            <path stroke-linecap="round" stroke-width="1.5" d="M10 17v3m2-3v3m2-3v3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="campaign-title" class="font-display text-xl sm:text-3xl font-bold tracking-wider text-gold uppercase drop-shadow">
+                            Códice de las Cenizas
+                        </h1>
+                        <p id="campaign-subtitle" class="font-serif italic text-sm sm:text-base text-stone-400">
+                            Bestiario prohibido, crónicas de reinos caídos y susurros de taberna
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navegación Principal -->
+                <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Navegación principal">
+                    <button onclick="switchTab('bestiario')" id="tab-bestiario" class="nav-btn active px-3.5 py-2.5 rounded-lg font-display text-xs sm:text-sm font-bold tracking-wider uppercase transition-all bg-blood/90 text-white border border-gold/40 shadow-md">
+                        Bestiario
+                    </button>
+                    <button onclick="switchTab('historias')" id="tab-historias" class="nav-btn px-3.5 py-2.5 rounded-lg font-display text-xs sm:text-sm font-bold tracking-wider uppercase transition-all bg-ash/70 text-stone-300 hover:text-gold hover:bg-ash border border-white/10">
+                        Historias
+                    </button>
+                    <button onclick="switchTab('curiosidades')" id="tab-curiosidades" class="nav-btn px-3.5 py-2.5 rounded-lg font-display text-xs sm:text-sm font-bold tracking-wider uppercase transition-all bg-ash/70 text-stone-300 hover:text-gold hover:bg-ash border border-white/10">
+                        Curiosidades
+                    </button>
+                    <button onclick="switchTab('guia')" id="tab-guia" class="nav-btn px-3.5 py-2.5 rounded-lg font-display text-xs sm:text-sm font-bold tracking-wider uppercase transition-all bg-ash/70 text-gold/90 hover:text-gold hover:bg-ash border border-gold/25 flex items-center gap-1.5">
+                        <span>+ Editar Web</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENIDO PRINCIPAL                                                   -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 1: BESTIARIO                                              -->
+        <!-- ================================================================= -->
+        <section id="view-bestiario" class="fade-in space-y-6">
+            <!-- Barra de Búsqueda y Filtros -->
+            <div class="bg-charcoal/90 grim-border rounded-xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+                    <!-- Buscador -->
+                    <div class="relative flex-grow max-w-xl">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="bestiary-search" oninput="renderBestiary()" placeholder="Buscar criatura por nombre, hábitat o rumor..." class="w-full pl-10 pr-4 py-2.5 bg-obsidian border border-gold/25 rounded-lg text-stone-200 placeholder-stone-500 focus:outline-none focus:border-crimson transition-colors">
+                    </div>
+
+                    <!-- Contador -->
+                    <div class="text-xs sm:text-sm font-serif italic text-stone-400 text-right">
+                        Mostrando <span id="bestiary-count" class="text-gold font-bold not-italic">0</span> registros del bestiario
+                    </div>
+                </div>
+
+                <!-- Filtros por Tipo de Criatura -->
+                <div class="flex flex-wrap items-center gap-2 pt-1" id="type-filters">
+                    <!-- Se generan dinámicamente con JS -->
+                </div>
+            </div>
+
+            <!-- Cuadrícula de Tarjetas de Criaturas -->
+            <div id="bestiary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Se llenan con JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 2: HISTORIAS Y CRÓNICAS                                   -->
+        <!-- ================================================================= -->
+        <section id="view-historias" class="hidden fade-in space-y-6">
+            <div class="border-b border-gold/20 pb-4">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-gold">Crónicas y Leyendas Oscuras</h2>
+                <p class="font-serif italic text-stone-400 text-base sm:text-lg mt-1">
+                    Relatos rescatados de bibliotecas incendiadas, confesiones de inquisidores y cantares de tierras malditas.
+                </p>
+            </div>
+
+            <div id="stories-list" class="space-y-6">
+                <!-- Se llenan con JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 3: CURIOSIDADES Y RUMORES                                 -->
+        <!-- ================================================================= -->
+        <section id="view-curiosidades" class="hidden fade-in space-y-6">
+            <div class="border-b border-gold/20 pb-4">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-gold">Curiosidades, Reliquias y Supersticiones</h2>
+                <p class="font-serif italic text-stone-400 text-base sm:text-lg mt-1">
+                    Detalles del mundo que todo viajero prudente debería conocer antes de cruzar las murallas al anochecer.
+                </p>
+            </div>
+
+            <div id="curiosities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Se llenan con JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 4: GUÍA AMIGABLE PARA EDITAR SIN SABER CÓDIGO             -->
+        <!-- ================================================================= -->
+        <section id="view-guia" class="hidden fade-in space-y-6">
+            <div class="bg-charcoal grim-border rounded-xl p-6 sm:p-8 space-y-6">
+                <div class="border-b border-gold/20 pb-4">
+                    <span class="px-2.5 py-1 rounded bg-blood/30 border border-crimson/40 text-xs font-display uppercase tracking-wider text-gold">Manual del Director de Juego</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-gold mt-2">Cómo añadir tus propias criaturas e historias</h2>
+                    <p class="font-serif text-stone-300 text-lg mt-1">
+                        No necesitas saber programar. Toda la información de esta página vive en una sección muy ordenada al principio del código de este archivo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-obsidian/80 p-5 rounded-xl border border-white/10 space-y-2">
+                        <div class="text-gold font-display font-bold text-lg">1. Abre el archivo</div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Haz clic derecho sobre el archivo <code class="text-gold bg-ash px-1.5 py-0.5 rounded">index.html</code> y ábrelo con el <strong>Bloc de notas</strong> (Windows), <strong>TextEdit</strong> (Mac) o cualquier editor de texto.
+                        </p>
+                    </div>
+                    <div class="bg-obsidian/80 p-5 rounded-xl border border-white/10 space-y-2">
+                        <div class="text-gold font-display font-bold text-lg">2. Busca la Zona Editable</div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Usa <code class="text-gold bg-ash px-1.5 py-0.5 rounded">Ctrl + F</code> (o Cmd + F) y busca la frase <strong>ZONA EDITABLE DEL MUNDO</strong>. Ahí verás listas claras para el Bestiario, Historias y Curiosidades.
+                        </p>
+                    </div>
+                    <div class="bg-obsidian/80 p-5 rounded-xl border border-white/10 space-y-2">
+                        <div class="text-gold font-display font-bold text-lg">3. Copia, pega y guarda</div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Copia una criatura existente desde su llave <code class="text-gold bg-ash px-1.5 py-0.5 rounded">{</code> hasta su llave de cierre <code class="text-gold bg-ash px-1.5 py-0.5 rounded">},</code>, pégala debajo, cambia los textos entre comillas y guarda el archivo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Plantilla lista para copiar -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display text-lg font-bold text-gold">Plantilla lista para copiar (Nueva Criatura)</h3>
+                        <button onclick="copyTemplate()" id="copy-btn" class="px-4 py-2 rounded-lg bg-blood hover:bg-crimson text-white text-xs font-display uppercase tracking-wider transition-colors border border-gold/30">
+                            Copiar Plantilla
+                        </button>
+                    </div>
+                    <pre id="creature-template" class="bg-obsidian border border-gold/25 rounded-xl p-4 text-xs sm:text-sm text-stone-300 overflow-x-auto font-mono leading-relaxed">{
+    id: "nueva-criatura",
+    nombre: "Nombre de la Criatura",
+    tipo: "No-muerto", // Ej: Aberración, Bestia, Infernal, Monstruosidad, No-muerto, Humanoide
+    tamanoYTipo: "No-muerto mediano, caótico malvado",
+    cr: "3 (700 PX)",
+    habitat: "Cementerios anegados y catacumbas",
+    resumen: "Una breve frase inquietante para la tarjeta principal.",
+    descripcion: "Describe aquí su aspecto físico, el olor que despide y el terror que provoca al verlo.",
+    ecologia: "Explica cómo caza, dónde duerme y qué ocurre en el entorno cuando habita cerca.",
+    rumores: [
+        "\"Dicen que si escuchas campanas bajo tierra, ya ha elegido tu nombre.\" — Sepulturero de Oakhaven",
+        "\"El hierro frío no lo mata, pero lo obliga a retroceder.\" — Veterano de la Guardia Gris"
+    ],
+    stats: {
+        ca: "14 (armadura natural)",
+        pg: "52 (8d8 + 16)",
+        velocidad: "30 pies",
+        fue: 16, des: 12, con: 14, int: 6, sab: 12, car: 8,
+        salvaciones: "Con +4, Sab +3",
+        habilidades: "Sigilo +3, Percepción +3",
+        resistencias: "necrótico; contundente, perforante y cortante de ataques no mágicos",
+        inmunidades: "veneno; envenenado, asustado",
+        sentidos: "visión en la oscuridad 60 pies, Percepción pasiva 13",
+        idiomas: "entiende los idiomas que conocía en vida pero no puede hablar",
+        rasgos: [
+            { nombre: "Aura de Ceniza", texto: "Toda criatura que empiece su turno a 5 pies sufre 3 (1d6) de daño necrótico." }
+        ],
+        acciones: [
+            { nombre: "Ataque múltiple", texto: "La criatura realiza dos ataques con sus garras oxidadas." },
+            { nombre: "Garra oxidada", texto: "Ataque con arma cuerpo a cuerpo: +5 a impactar, alcance 5 pies, un objetivo. Impacto: 8 (1d10 + 3) de daño cortante más 3 (1d6) de daño necrótico." }
+        ],
+        accionesLegendarias: [] // Déjalo vacío [] si no tiene acciones legendarias
+    }
+},</pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DETALLADO DE CRIATURA (DESCRIPCIÓN + HÁBITAT + RUMORES + 5E)   -->
+    <!-- ===================================================================== -->
+    <div id="creature-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-charcoal grim-border-blood rounded-2xl max-w-4xl w-full my-4 sm:my-8 overflow-hidden shadow-2xl relative fade-in" onclick="event.stopPropagation()">
+            
+            <!-- Cabecera del Modal -->
+            <div class="bg-gradient-to-r from-blood/40 via-charcoal to-charcoal border-b border-gold/30 p-5 sm:p-7 flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-type-badge" class="px-2.5 py-0.5 rounded text-xs font-display uppercase tracking-wider bg-blood text-white border border-gold/30">Tipo</span>
+                        <span id="modal-cr-badge" class="px-2.5 py-0.5 rounded text-xs font-display font-bold uppercase tracking-wider bg-obsidian text-gold border border-gold/40">VD 0</span>
+                        <span id="modal-habitat-badge" class="px-2.5 py-0.5 rounded text-xs font-serif italic bg-ash text-stone-300 border border-white/10">Hábitat</span>
+                    </div>
+                    <h2 id="modal-name" class="font-display text-2xl sm:text-4xl font-bold text-gold tracking-wide">Nombre de la Criatura</h2>
+                    <p id="modal-subline" class="font-serif italic text-stone-400 text-base sm:text-lg mt-0.5">Tamaño y tipo, alineamiento</p>
+                </div>
+
+                <button onclick="closeModal()" class="p-2.5 rounded-lg bg-obsidian/80 hover:bg-blood text-stone-300 hover:text-white border border-white/10 transition-colors shrink-0" aria-label="Cerrar ventana">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo del Modal -->
+            <div class="p-5 sm:p-8 space-y-8">
+                
+                <!-- 1. Descripción y Hábitat -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-obsidian/60 p-5 rounded-xl border border-white/10 space-
